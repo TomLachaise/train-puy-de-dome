@@ -14,7 +14,11 @@ for poids in ("400", "700"):
             f'font-weight: {poids}; font-display: swap; '
             f'src: url(data:font/woff2;base64,{b64}) format("woff2"); }}')
 
+photo = "data:image/jpeg;base64," + base64.b64encode(
+    open(os.path.join(ici, "photo-bandeau.jpg"), "rb").read()).decode()
+
 html = (lire("etape3-affichage.html")
+        .replace("/*@@PHOTO@@*/", photo)
         .replace("/*@@POLICES@@*/", "\n  ".join(polices))
         .replace("/*@@DONNEES@@*/", lire("etape1-donnees.js"))
         .replace("/*@@CALCUL@@*/", lire("etape2-calcul.js")))
